@@ -13,15 +13,23 @@ in {
 
   nix.settings.experimental-features = "nix-command flakes";
 
-  boot.loader.grub = {
-    enable = true;
-    efiSupport = true;
-    devices = [ "nodev" ];
-    useOSProber = true;
-  };
-
+  boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.supportedFilesystems = [ "ntfs" ];
+  boot.supportedFilesystems = [ "ntfs" "ext4" ];
+  boot.initrd.luks.devices = {
+    root = {
+      device = "/dev/disk/by-uuid/edec3467-8742-43b4-96f8-db6c2f1771e9";
+      # device = "/dev/nvme0n1p2";
+      preLVM = true;
+    };
+  };
+  boot.kernelParams = [
+    "btusb.enable_autosuspend=n"
+  ];
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
 
   networking.hostName = "nixos";
 
@@ -58,6 +66,21 @@ in {
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+  };
+
+  systemd.services.disable-wakeups =
+    let disableWakeups = pkgs.writeShellScript "disable-wakeups" ''
+      ${pkgs.gawk}/bin/awk '$3 == "*enabled" && $1 != "LID0" && $1 != "PBTN" {
+        print $1 > "/proc/acpi/wakeup"
+      }' /proc/acpi/wakeup
+    '';
+    in {
+    description = "Disable unwanted ACPI wakeups";
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = [ disableWakeups ];
+    };
   };
 
   users.users.kacper = {
@@ -99,7 +122,7 @@ in {
     pkg-config
     btop
 
-    (python312.withPackages (p: [ p.sympy p.pip p.termcolor p.tqdm p.mypy p.types-tqdm p.requests p.numpy p.matplotlib ]))
+    (python312.withPackages (p: [ p.sympy p.pip p.termcolor p.tqdm p.mypy p.types-tqdm p.requests p.numpy p.matplotlib p.icecream p.jupyterlab p.ipykernel p.jupyter p.notebook ]))
     libreoffice
     ghidra
     # nasm
@@ -120,7 +143,7 @@ in {
     texlive.combined.scheme-full
     google-chrome
     wine64
-    kt.pdf-gear
+    # kt.pdf-gear
     # jetbrains.idea-community-bin
     jetbrains.rust-rover
     prismlauncher
@@ -171,7 +194,12 @@ in {
   hardware.printers = {
     ensurePrinters = [
       {
-        name = "DCP-T500W";
+        name = "DCP-T500W-3";
+        deviceUri = "lpd://192.168.100.3/BINARY_P1";
+        model = "brother_dcpt500w_printer_en.ppd";
+      }
+      {
+        name = "DCP-T500W-4";
         deviceUri = "lpd://192.168.100.4/BINARY_P1";
         model = "brother_dcpt500w_printer_en.ppd";
       }
@@ -183,7 +211,11 @@ in {
   hardware.sane.brscan5 = {
     enable = true;
     netDevices = {
-      brother = {
+      brother3 = {
+        ip = "192.168.100.3";
+        model = "DCP-T500W";
+      };
+      brother4 = {
         ip = "192.168.100.4";
         model = "DCP-T500W";
       };
@@ -215,8 +247,10 @@ in {
   };
   programs.gamemode.enable = true;
 
-  networking.firewall.allowedTCPPorts = [ 53317 ];
-  networking.firewall.allowedUDPPorts = [ 53317 ]; #localsend
+  networking.firewall.allowedTCPPorts = [ 53317 8010 ]; #localsend gnomecast
+  networking.firewall.allowedUDPPorts = [ 53317 5353 ]; #localsend device-discovery
+  networking.firewall.allowedUDPPortRanges = [{ from = 32768; to = 61000; }];   # For Streaming
+
 
   system.stateVersion = "25.05";
 }
@@ -226,6 +260,4 @@ in {
 # sudo nix-channel --add https://nixos.org/channels/nixos-unstable nixos
 # sudo nix-channel --update
 
-
-#todo: gnome terminal overlay
 #todo2: nixos hardware

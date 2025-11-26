@@ -6,7 +6,7 @@
       Restart = "always";
       RestartSec = "1";
       ExecStartPre = "${pkgs.coreutils}/bin/sleep 1";
-      ExecStart = "${pkgs.conky}/bin/conky -c /etc/nixos/conky.conf";
+      ExecStart = "${pkgs.conky}/bin/conky -c /home/kacper/state/nixos/conky.conf";
     };
     Unit.After = [ "graphical-session.target" ];
     Install.WantedBy = [ "graphical-session.target" ];
@@ -26,6 +26,9 @@
     };
     "org/cinnamon/desktop/keybindings" = {
       custom-list = [ "custom0" ];
+    };
+    "org/cinnamon/desktop/wm/preferences" = {
+      mouse-button-modifier = "";
     };
   };
 
@@ -50,10 +53,12 @@
     ".factorio".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/factorio";
     ".ssh".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/ssh";
     "Desktop".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/desktop";
+    "Documents".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/documents";
     ".local/share/fish".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/fish";
+    ".local/share/Paradox Interactive/Europa Universalis IV".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/eu4";
     ".mozilla".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/firefox-data";
     ".local/share/Steam/steamapps/compatdata/1687950/pfx/drive_c/users/steamuser/AppData/Roaming/SEGA/P5R/Steam/76561198123132925".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/persona5royal/appdata";
-  };
+  }; # terraria, terraria modded, mc (which launcher)?
 
   home.stateVersion = "25.05";
 }

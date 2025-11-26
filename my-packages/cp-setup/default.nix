@@ -23,10 +23,10 @@ let
     ${pkgs.gcc}/bin/g++ -std=c++23 -Wall -Wextra -Wshadow -Wconversion \
     -Wno-sign-conversion -Wfloat-equal -D_GLIBCXX_DEBUG \
     -D_GLIBCXX_DEBUG_PEDANTIC -fsanitize=address,undefined \
-    -ggdb3 -DLOC \
+    -ggdb3 -DLOC $LIBS \
   '';
   cf_command = ''
-    ${pkgs.gcc}/bin/g++ -std=c++23 -O3 -DLOC -DLOCF \
+    ${pkgs.gcc}/bin/g++ -std=c++23 -O3 -DLOC -DLOCF $LIBS \
   '';
   c_bits = pkgs.runCommand "c_bits" {} ''
     mkdir -p $out/bits
