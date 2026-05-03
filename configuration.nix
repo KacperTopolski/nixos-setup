@@ -6,6 +6,7 @@ inputs: { config, pkgs, ... }:
 
 let
   kt = import ./my-packages/all-packages.nix pkgs;
+  llmAgentsPkgs = inputs.llm-agents.packages.${pkgs.system};
 in {
   imports = [
     ./hardware-configuration.nix
@@ -32,8 +33,8 @@ in {
   };
 
   networking.hostName = "nixos";
-
   networking.networkmanager.enable = true;
+  networking.nameservers = [ "8.8.8.8" ];
 
   time.timeZone = "Europe/Warsaw";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -122,7 +123,7 @@ in {
     pkg-config
     btop
 
-    (python312.withPackages (p: [ p.sympy p.pip p.termcolor p.tqdm p.mypy p.types-tqdm p.requests p.numpy p.matplotlib p.icecream p.jupyterlab p.ipykernel p.jupyter p.notebook ]))
+    (python312.withPackages (p: [ p.keyboard p.pyautogui p.sympy p.scipy p.pip p.termcolor p.tqdm p.mypy p.types-tqdm p.requests p.numpy p.matplotlib p.icecream p.jupyterlab p.ipykernel p.jupyter p.notebook ]))
     libreoffice
     ghidra
     # nasm
@@ -147,6 +148,8 @@ in {
     # jetbrains.idea-community-bin
     jetbrains.rust-rover
     prismlauncher
+    calibre
+    llmAgentsPkgs.codex
   ];
 
   programs.java = {

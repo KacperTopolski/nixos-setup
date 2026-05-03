@@ -57,8 +57,9 @@
     ".local/share/fish".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/fish";
     ".local/share/Paradox Interactive/Europa Universalis IV".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/eu4";
     ".mozilla".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/firefox-data";
+    ".local/share/Terraria".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/terraria";
     ".local/share/Steam/steamapps/compatdata/1687950/pfx/drive_c/users/steamuser/AppData/Roaming/SEGA/P5R/Steam/76561198123132925".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/persona5royal/appdata";
-  }; # terraria, terraria modded, mc (which launcher)?
+  };
 
   home.stateVersion = "25.05";
 }

@@ -12,6 +12,10 @@
         url = "github:KacperTopolski/vte-ctrl-c-patch";
         inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+    };
   };
 
   outputs = inputs@{ self, nixpkgs, home-manager, ... }: {
