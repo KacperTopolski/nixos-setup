@@ -5,8 +5,14 @@
 inputs: { config, pkgs, ... }:
 
 let
+  system = pkgs.stdenv.hostPlatform.system;
+  pkgs-25-11 = import inputs.nixpkgs-25-11 {
+    inherit system;
+    config.allowUnfree = true;
+  };
+
   kt = import ./my-packages/all-packages.nix pkgs;
-  llmAgentsPkgs = inputs.llm-agents.packages.${pkgs.system};
+  llmAgentsPkgs = inputs.llm-agents.packages.${system};
 in {
   imports = [
     ./hardware-configuration.nix
@@ -36,7 +42,7 @@ in {
   networking.networkmanager.enable = true;
   networking.nameservers = [ "8.8.8.8" ];
 
-  time.timeZone = "Europe/Warsaw";
+  time.timeZone = "Europe/London";
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "pl_PL.UTF-8";
@@ -150,6 +156,7 @@ in {
     prismlauncher
     calibre
     llmAgentsPkgs.codex
+    pkgs-25-11.jdk25
   ];
 
   programs.java = {
