@@ -105,7 +105,7 @@ in {
   nixpkgs.config.allowUnfree = true;
 
   nixpkgs.overlays = [
-    inputs.fixed-gt.overlays.default
+    inputs.my-packages.overlays.vte-overlay
   ];
 
   environment.systemPackages = with pkgs; [
@@ -156,12 +156,12 @@ in {
     prismlauncher
     calibre
     llmAgentsPkgs.codex
-    pkgs-25-11.jdk25
+    inputs.my-packages.packages.${system}.mcaselector
   ];
 
   programs.java = {
     enable = true;
-    package = (pkgs.jdk21.override { enableJavaFX = true; });
+    package = pkgs-25-11.jdk25;
   };
 
   fonts.packages = with pkgs; [

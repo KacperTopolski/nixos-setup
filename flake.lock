@@ -59,26 +59,6 @@
         "type": "github"
       }
     },
-    "fixed-gt": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1750716726,
-        "narHash": "sha256-m+SPHTHkInEAinFXolXMcGhbJLd/qRH+/zbRwO8P4Jw=",
-        "owner": "KacperTopolski",
-        "repo": "vte-ctrl-c-patch",
-        "rev": "b41011cfa64fe793a8e7a0b3e93ffd700359fe9e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "KacperTopolski",
-        "repo": "vte-ctrl-c-patch",
-        "type": "github"
-      }
-    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -145,6 +125,26 @@
         "type": "github"
       }
     },
+    "my-packages": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1779035897,
+        "narHash": "sha256-yw/+uzhTqf5YwkHWLImKdmWvZetuTetmHrH+irCdFh8=",
+        "owner": "KacperTopolski",
+        "repo": "nixos-packages",
+        "rev": "19a4c8fde29a3990171baac62532a3b90e8857af",
+        "type": "github"
+      },
+      "original": {
+        "owner": "KacperTopolski",
+        "repo": "nixos-packages",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1778124196,
@@ -195,9 +195,9 @@
     },
     "root": {
       "inputs": {
-        "fixed-gt": "fixed-gt",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
+        "my-packages": "my-packages",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-25-11": "nixpkgs-25-11"
       }

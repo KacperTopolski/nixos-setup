@@ -11,8 +11,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    fixed-gt = {
-        url = "github:KacperTopolski/vte-ctrl-c-patch";
+    my-packages = {
+        url = "github:KacperTopolski/nixos-packages";
         inputs.nixpkgs.follows = "nixpkgs";
     };
 
