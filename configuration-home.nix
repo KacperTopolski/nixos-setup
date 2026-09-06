@@ -59,6 +59,7 @@
     ".mozilla".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/firefox-data";
     ".local/share/Terraria".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/terraria";
     ".local/share/Steam/steamapps/compatdata/1687950/pfx/drive_c/users/steamuser/AppData/Roaming/SEGA/P5R/Steam/76561198123132925".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/persona5royal/appdata";
+    ".local/share/PrismLauncher".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/state/minecraft/PrismLauncher";
   };
 
   home.stateVersion = "25.05";

@@ -257,6 +257,19 @@ in {
   };
   programs.gamemode.enable = true;
 
+  services.openssh = {
+    enable = true;
+    openFirewall = false;
+  };
+
+  services.zerotierone = {
+    enable = true;
+    joinNetworks = [
+      "b9a18a606fee7516"
+    ];
+  };
+  networking.firewall.trustedInterfaces = [ "zt3hhgiflz" ];
+
   networking.firewall.allowedTCPPorts = [ 53317 8010 ]; #localsend gnomecast
   networking.firewall.allowedUDPPorts = [ 53317 5353 ]; #localsend device-discovery
   networking.firewall.allowedUDPPortRanges = [{ from = 32768; to = 61000; }];   # For Streaming
@@ -271,3 +284,7 @@ in {
 # sudo nix-channel --update
 
 #todo2: nixos hardware
+
+# To restart wifi
+# sudo modprobe -r iwlwifi
+# sudo modprobe iwlwifi
