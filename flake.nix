@@ -17,7 +17,7 @@
     };
 
     llm-agents = {
-      url = "github:numtide/llm-agents.nix/7f0cb51f5c23670cd3ec7dda21ba336ae3cd77ea";
+      url = "github:numtide/llm-agents.nix/76e610601903fd31e82b996b28a49c6d1adb559c";
     };
   };
 
