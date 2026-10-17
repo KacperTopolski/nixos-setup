@@ -156,6 +156,7 @@ in {
     prismlauncher
     calibre
     llmAgentsPkgs.codex
+    llmAgentsPkgs.claude-code
     inputs.my-packages.packages.${system}.mcaselector
   ];
 
