@@ -6,10 +6,6 @@ inputs: { config, pkgs, ... }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
-  pkgs-25-11 = import inputs.nixpkgs-25-11 {
-    inherit system;
-    config.allowUnfree = true;
-  };
 
   kt = import ./my-packages/all-packages.nix pkgs;
   llmAgentsPkgs = inputs.llm-agents.packages.${system};
@@ -113,7 +109,7 @@ in {
     pciutils
     file
     htop
-    neofetch
+    fastfetch
     vim
     wget
     coreutils-full
@@ -129,7 +125,7 @@ in {
     pkg-config
     btop
 
-    (python312.withPackages (p: [ p.keyboard p.pyautogui p.sympy p.scipy p.pip p.termcolor p.tqdm p.mypy p.types-tqdm p.requests p.numpy p.matplotlib p.icecream p.jupyterlab p.ipykernel p.jupyter p.notebook ]))
+    (python314.withPackages (p: [ p.keyboard p.pyautogui p.sympy p.scipy p.pip p.termcolor p.tqdm p.mypy p.types-tqdm p.requests p.numpy p.matplotlib p.icecream p.jupyterlab p.ipykernel p.jupyter p.notebook ]))
     libreoffice
     ghidra
     # nasm
@@ -142,9 +138,8 @@ in {
     kt.cp-setup
     kt.utils
     mangohud
-    transmission_3-qt
-    protonup # you have to run this
-    libsForQt5.booth
+    transmission_4-qt
+    protonup-ng # you have to run this
     localsend
     dconf2nix
     texlive.combined.scheme-full
@@ -162,13 +157,13 @@ in {
 
   programs.java = {
     enable = true;
-    package = pkgs-25-11.jdk25;
+    package = pkgs.jdk25;
   };
 
   fonts.packages = with pkgs; [
     noto-fonts
     noto-fonts-cjk-sans
-    noto-fonts-emoji
+    noto-fonts-color-emoji
     liberation_ttf
     fira-code
     fira-code-symbols
@@ -176,7 +171,7 @@ in {
     dina-font
     proggyfonts
     corefonts
-    vistafonts
+    vista-fonts
   ];
 
   documentation.man.generateCaches = false;
