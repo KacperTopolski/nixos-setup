@@ -16,17 +16,17 @@ let
   '';
   bits_file = pkgs.runCommand "bits_file" {} ''
     mkdir $out
-    ${pkgs.gcc}/bin/g++ -H ${./sol.cpp} 2>&1 | grep "bits/stdc++.h" | tail -n 1 > $out/path
+    ${pkgs.gcc16}/bin/g++ -H ${./sol.cpp} 2>&1 | grep "bits/stdc++.h" | tail -n 1 > $out/path
     cp $(cat $out/path) $out/stdc++.h
   '';
   c_command = ''
-    ${pkgs.gcc}/bin/g++ -std=c++23 -Wall -Wextra -Wshadow -Wconversion \
+    ${pkgs.gcc16}/bin/g++ -std=c++26 -Wall -Wextra -Wshadow -Wconversion \
     -Wno-sign-conversion -Wfloat-equal -D_GLIBCXX_DEBUG \
     -D_GLIBCXX_DEBUG_PEDANTIC -fsanitize=address,undefined \
     -ggdb3 -DLOC $LIBS \
   '';
   cf_command = ''
-    ${pkgs.gcc}/bin/g++ -std=c++23 -O3 -DLOC -DLOCF $LIBS \
+    ${pkgs.gcc16}/bin/g++ -std=c++26 -O3 -DLOC -DLOCF $LIBS \
   '';
   c_bits = pkgs.runCommand "c_bits" {} ''
     mkdir -p $out/bits

@@ -115,8 +115,8 @@ in {
     coreutils-full
     cntr
     gnumake
-    libgcc
-    gcc
+    gcc16.cc.libgcc
+    gcc16
 
     cargo
     rustc
