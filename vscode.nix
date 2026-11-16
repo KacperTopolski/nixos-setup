@@ -31,6 +31,8 @@ pkgs:
       "extensions.ignoreRecommendations" = true;
       "editor.selectionClipboard" = false;
       "C_Cpp.default.cppStandard" = "c++26";
+      "workbench.localHistory.maxFileEntries" = 5000;
+      "workbench.localHistory.maxFileSize" = 5120;
     };
     keybindings = [
       {
