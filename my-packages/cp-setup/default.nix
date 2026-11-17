@@ -40,8 +40,8 @@ let
     cp ${bits_file}/stdc++.h .
     ${cf_command} stdc++.h || true
   '';
-  c = pkgs.writeShellScriptBin "c" "${c_command} -I${c_bits} $1.cpp -o$1";
-  cf = pkgs.writeShellScriptBin "cf" "${cf_command} -I${cf_bits} $1.cpp -o$1";
+  c = pkgs.writeShellScriptBin "c" "${c_command} -I${c_bits} -include bits/stdc++.h -Winvalid-pch $1.cpp -o$1";
+  cf = pkgs.writeShellScriptBin "cf" "${cf_command} -I${cf_bits} -include bits/stdc++.h -Winvalid-pch $1.cpp -o$1";
 in symlinkJoin {
   name = "cp-setup";
   paths = [ cpsol cphc c cf ];
