@@ -18,6 +18,13 @@ in {
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  # Windows lives on its own ESP (nvme1n1p1, Samsung). A placeholder bootmgfw.efi on our ESP makes
+  # systemd-boot show its auto "Windows Boot Manager" entry; with rebootForBitlocker, picking it sets
+  # BootNext to the firmware's "Windows Boot Manager" entry and reboots, so Windows boots straight
+  # from firmware and BitLocker's TPM PCRs stay as expected (no recovery key prompt).
+  boot.loader.systemd-boot.rebootForBitlocker = true;
+  boot.loader.systemd-boot.extraFiles."EFI/Microsoft/Boot/bootmgfw.efi" =
+    pkgs.writeText "bootmgfw-placeholder" "";
   boot.supportedFilesystems = [ "ntfs" "ext4" ];
   boot.initrd.luks.devices = {
     root = {
