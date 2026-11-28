@@ -45,6 +45,8 @@ in {
   networking.networkmanager.enable = true;
   networking.nameservers = [ "8.8.8.8" ];
 
+  # RTC kept in UTC; dual-boot fix set on Windows side:
+  # reg add "HKLM\System\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /t REG_DWORD /d 1
   time.timeZone = "Europe/London";
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
