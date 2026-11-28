@@ -25,6 +25,9 @@ in {
   boot.loader.systemd-boot.rebootForBitlocker = true;
   boot.loader.systemd-boot.extraFiles."EFI/Microsoft/Boot/bootmgfw.efi" =
     pkgs.writeText "bootmgfw-placeholder" "";
+  # Mount the ESP only on demand: systemd-boot (random-seed) and Dell firmware write to it at boot,
+  # which would race with a hibernated system still holding it mounted.
+  fileSystems."/boot".options = [ "noauto" "x-systemd.automount" "x-systemd.idle-timeout=1min" ];
   boot.supportedFilesystems = [ "ntfs" "ext4" ];
   boot.initrd.luks.devices = {
     root = {
