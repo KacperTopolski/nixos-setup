@@ -38,6 +38,7 @@ in {
   };
   boot.kernelParams = [
     "btusb.enable_autosuspend=n"
+    "pcie_aspm.policy=powersupersave"
   ];
   hardware.bluetooth = {
     enable = true;
@@ -243,6 +244,11 @@ in {
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.modesetting.enable = true;
   hardware.nvidia.open = false;
+  # RTD3: power the dGPU off when idle (otherwise it idles at ~13W in P3)
+  hardware.nvidia.powerManagement.enable = true;
+  hardware.nvidia.powerManagement.finegrained = true;
+  # iGPU VA-API so browsers decode video on hardware instead of the CPU
+  hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
   hardware.nvidia.prime = {
     # sync.enable = true;
     offload = {
@@ -255,6 +261,7 @@ in {
 
   environment.sessionVariables = {
     STEAM_EXTRA_COMPAT_TOOLS_PATHS = "\${HOME}/.steam/root/compatibilitytools.d";
+    LIBVA_DRIVER_NAME = "iHD";
   };
 
   programs.steam = {
