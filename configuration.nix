@@ -16,15 +16,22 @@ in {
 
   nix.settings.experimental-features = "nix-command flakes";
 
-  boot.loader.systemd-boot.enable = true;
+  # Lanzaboote replaces the NixOS systemd-boot module (still systemd-boot, but with generations
+  # signed by our own Secure Boot keys from `sbctl create-keys`).
+  boot.loader.systemd-boot.enable = false;
   boot.loader.efi.canTouchEfiVariables = true;
-  # Windows lives on its own ESP (nvme1n1p1, Samsung). A placeholder bootmgfw.efi on our ESP makes
-  # systemd-boot show its auto "Windows Boot Manager" entry; with rebootForBitlocker, picking it sets
-  # BootNext to the firmware's "Windows Boot Manager" entry and reboots, so Windows boots straight
-  # from firmware and BitLocker's TPM PCRs stay as expected (no recovery key prompt).
-  boot.loader.systemd-boot.rebootForBitlocker = true;
-  boot.loader.systemd-boot.extraFiles."EFI/Microsoft/Boot/bootmgfw.efi" =
-    pkgs.writeText "bootmgfw-placeholder" "";
+  boot.lanzaboote = {
+    enable = true;
+    pkiBundle = "/var/lib/sbctl";
+    # Windows lives on its own ESP (nvme1n1p1, Samsung). A placeholder bootmgfw.efi on our ESP makes
+    # systemd-boot show its auto "Windows Boot Manager" entry; with reboot-for-bitlocker, picking it
+    # sets BootNext to the firmware's "Windows Boot Manager" entry and reboots, so Windows boots
+    # straight from firmware and BitLocker's TPM PCRs stay as expected (no recovery key prompt).
+    settings.reboot-for-bitlocker = true;
+  };
+  # Lanzaboote has no extraFiles, so create the placeholder with tmpfiles (":" = mode only on create,
+  # vfat can't chmod).
+  systemd.tmpfiles.rules = [ "f /boot/EFI/Microsoft/Boot/bootmgfw.efi :0644 - - -" ];
   # Mount the ESP only on demand: systemd-boot (random-seed) and Dell firmware write to it at boot,
   # which would race with a hibernated system still holding it mounted.
   fileSystems."/boot".options = [ "noauto" "x-systemd.automount" "x-systemd.idle-timeout=1min" ];
@@ -118,6 +125,7 @@ in {
   ];
 
   environment.systemPackages = with pkgs; [
+    sbctl
     lm_sensors
     pciutils
     file
