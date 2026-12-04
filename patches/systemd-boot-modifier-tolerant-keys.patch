@@ -1,0 +1,17 @@
+--- a/src/boot/boot.c
++++ b/src/boot/boot.c
+@@ -694,6 +694,14 @@
+ 
+                 timeout_remain = 0;
+ 
++                /* Dell Precision 3591 firmware sometimes reports a modifier as held on every keystroke
++                 * (seen after Windows hibernates), which makes Enter and the arrows do nothing. Accept
++                 * Enter, Up and Down regardless of modifiers. */
++                if (IN_SET(KEYCHAR(key), '\r', '\n'))
++                        key = KEYPRESS(0, 0, KEYCHAR(key));
++                else if (KEYCHAR(key) == 0 && IN_SET((key >> 16) & 0xFFFF, SCAN_UP, SCAN_DOWN))
++                        key = KEYPRESS(0, (key >> 16) & 0xFFFF, 0);
++
+                 /* clear status after keystroke */
+                 status = mfree(status);
+ 

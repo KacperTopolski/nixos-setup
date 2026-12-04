@@ -29,6 +29,12 @@ in {
     # straight from firmware and BitLocker's TPM PCRs stay as expected (no recovery key prompt).
     settings.reboot-for-bitlocker = true;
   };
+  # systemd whose boot menu accepts Enter/Up/Down even when the firmware reports a stuck modifier
+  # key (happens on this Dell after Windows hibernates; see the patch). Lanzaboote installs
+  # systemd-boot from this package too.
+  systemd.package = pkgs.systemd.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ./patches/systemd-boot-modifier-tolerant-keys.patch ];
+  });
   # Lanzaboote has no extraFiles, so create the placeholder with tmpfiles (":" = mode only on create,
   # vfat can't chmod).
   systemd.tmpfiles.rules = [ "f /boot/EFI/Microsoft/Boot/bootmgfw.efi :0644 - - -" ];
